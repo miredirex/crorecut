@@ -4,9 +4,9 @@
 
 A tiny, portable, FFmpeg-based video editing tool to cut, crop and export share-ready clips
 
-[![Download](https://img.shields.io/github/v/release/miredirex/crorecut?label=download)](https://github.com/miredirex/crorecut/releases)
-[![License](https://img.shields.io/github/license/miredirex/crorecut)](LICENSE)
-![Executable Size](https://img.shields.io/badge/executable%20size-~10MB-green)
+[![Download](https://img.shields.io/github/v/release/miredirex/crorecut?label=download&color=23314E)](https://github.com/miredirex/crorecut/releases)
+[![License](https://img.shields.io/github/license/miredirex/crorecut?color=AB0001)](LICENSE)
+![Executable Size](https://img.shields.io/badge/executable%20size-~10MB-FFC841)
 
 </div>
 
@@ -25,8 +25,8 @@ A tiny, portable, FFmpeg-based video editing tool to cut, crop and export share-
 
 ## Download
 
-> [!NOTE]
-> Crorecut requires FFmpeg to function. The app will not work without it.
+> [!IMPORTANT]
+> Crorecut requires FFmpeg to function, the app will not work without it.
 
 1. Download the latest release from the [releases page](https://github.com/miredirex/crorecut/releases)
 1. Get FFmpeg from [ffmpeg.org](https://www.ffmpeg.org/download.html) if you don't have it
@@ -35,7 +35,7 @@ A tiny, portable, FFmpeg-based video editing tool to cut, crop and export share-
    - Set the path in the app's settings
 
 ## Contributing
-Found a bug or have a feature request? Open an issue or submit a pull request.
+Found a bug or have a feature request? Feel free to open [an issue](https://github.com/miredirex/crorecut/issues) or submit a pull request.
 
 ### Development with Nix (Linux)
 
@@ -51,4 +51,4 @@ The development shell includes Rust, FFmpeg, and the audio and graphics librarie
 [MIT licensed](LICENSE)
 \
 \
-<a href="https://github.com/iced-rs/iced"><img src="https://iced.rs/badge.svg" width="140"></a>
+<a href="https://github.com/iced-rs/iced"><img src="https://iced.rs/badge.svg" width="160"></a>
