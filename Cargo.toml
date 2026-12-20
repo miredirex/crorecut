@@ -4,7 +4,7 @@ version = "0.1.0-beta"
 edition = "2024"
 
 [dependencies]
-iced = { git = "https://github.com/iced-rs/iced.git", rev = "fc0c3ba73dad424e0560dab1f0477aae077c2442", default-features = false, features = ["wgpu-bare", "crisp", "web-colors", "thread-pool", "linux-theme-detection", "x11", "wayland", "wayland-dlopen", "wayland-decorations", "tokio", "advanced", "image", "canvas", "svg"] }
+iced = { git = "https://github.com/iced-rs/iced.git", rev = "1778a675d3183f40c2e7cc2ab3234fe03cdba734", default-features = false, features = ["wgpu-bare", "vello-cpu", "crisp", "web-colors", "thread-pool", "linux-theme-detection", "x11", "wayland", "wayland-dlopen", "wayland-decorations", "tokio", "advanced", "image", "canvas", "svg"] }
 tokio = { version = "1.53", features = ["process", "io-util", "fs"] }
 serde = { version = "1.0", features = ["derive"] }
 wgpu = { version = "30.0", default-features = false, features = ["std", "wgsl", "dx12", "vulkan"] } # TODO: metal for macOS?
