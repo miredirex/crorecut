@@ -10,7 +10,7 @@ mod resolution;
 pub use command_builder::{
     CompressionParams, VideoDimensions, build_compression_command, build_ffmpeg_command,
 };
-pub use dir_scanner::scan_videos_directory;
+pub use dir_scanner::{SUPPORTED_EXTENSIONS, scan_videos_directory};
 pub use ffmpeg::{
     RenderEvent, RenderProgress, THUMBNAIL_HEIGHT, THUMBNAIL_WIDTH, VideoStreamInfo,
     extract_first_frames_batch, extract_frame, get_video_stream_info, run_ffmpeg_cmd,
