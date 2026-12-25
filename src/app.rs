@@ -1,9 +1,10 @@
 use crate::ui::{editor, grid, settings};
+use crate::video::SUPPORTED_EXTENSIONS;
 use iced::event::{self, Event};
 use iced::keyboard::{self, key};
 use iced::widget::stack;
 use iced::{Subscription, Task, Widget, theme};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Screen enum - Grid state is stored separately on Crorecut since it's the home screen
 #[allow(clippy::large_enum_variant)]
@@ -40,12 +41,21 @@ impl Crorecut {
         let grid_state = grid::Grid::new(videos_dir);
         let (settings, settings_task) = settings::Settings::new();
 
-        let app = Self {
+        let mut app = Self {
             screen: Screen::Grid,
             grid_state,
             settings,
             show_settings_modal: false,
         };
+
+        // `args_os`: `args` panics on a non-Unicode file name
+        let open_task = std::env::args_os()
+            .nth(1)
+            .map(PathBuf::from)
+            .filter(|path| is_openable_video(path))
+            .map_or_else(Task::none, |path| {
+                app.update(Message::NavigateToEditor(path))
+            });
 
         let initial_task = Task::batch([
             Task::perform(
@@ -55,6 +65,7 @@ impl Crorecut {
             iced::font::load(crate::JOST_FONT).discard(),
             iced::font::load(crate::JOST_FONT_LIGHT).discard(),
             settings_task.map(Message::Settings),
+            open_task,
         ]);
         (app, initial_task)
     }
@@ -182,5 +193,42 @@ impl Crorecut {
             close_subscription,
             self.settings.subscription().map(Message::Settings),
         ])
+    }
+}
+
+/// Whether a launch argument can go straight to the editor
+fn is_openable_video(path: &Path) -> bool {
+    path.is_file()
+        && path.extension().is_some_and(|ext| {
+            let ext = ext.to_string_lossy().to_lowercase();
+            // webm is in the Explorer context menu but not in the library scan
+            ext == "webm" || SUPPORTED_EXTENSIONS.contains(&ext.as_str())
+        })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_openable_video;
+    use std::path::Path;
+
+    #[test]
+    fn opens_only_existing_video_files() {
+        let dir = std::env::temp_dir().join(format!("crorecut-arg-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+
+        for (name, expected) in [
+            ("a.MP4", true),
+            ("b.webm", true),
+            ("c.txt", false),
+            ("d", false),
+        ] {
+            let path = dir.join(name);
+            std::fs::write(&path, b"").unwrap();
+            assert_eq!(is_openable_video(&path), expected, "{name}");
+        }
+
+        assert!(!is_openable_video(&dir.join("missing.mp4")));
+        assert!(!is_openable_video(Path::new("")));
+        std::fs::remove_dir_all(dir).unwrap();
     }
 }
